@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐵 Monkey-Guitar</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#1e1e1e,#3a3a3a);
+  color:white;
+  text-align:center;
+}
+
+.header{
+  position:relative;
+  margin-top:20px;
+  height:120px;
+}
+
+.title{
+  font-size:70px;
+  color:#f4c542;
+  font-weight:bold;
+}
+
+#accountArea{
+  position:absolute;
+  right:40px;
+  top:10px;
+}
+
+.login-btn{
+  background:#f4c542;
+  color:black;
+  border:none;
+  padding:10px 20px;
+  font-size:18px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  background:#ffd95e;
+  transform:scale(1.1);
+}
+
+.btn{
+  display:inline-block;
+  background:#f4c542;
+  color:black;
+  text-decoration:none;
+  font-size:40px;
+  padding:15px 80px;
+  border-radius:40px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#ffd95e;
+  transform:scale(1.1);
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.login-box{
+  display:none;
+  position:absolute;
+  top:60px;
+  right:0;
+  background:#2e2e2e;
+  padding:20px;
+  border-radius:10px;
+  width:250px;
+}
+
+.form input{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:8px;
+  margin:8px 0;
+  border-radius:6px;
+  border:none;
+  background:#1f1f1f;
+  color:white;
+}
+
+textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin-top:10px;
+}
+
+.register-btn{
+  margin-top:10px;
+  padding:8px 20px;
+  cursor:pointer;
+  width:100%;
+  border:none;
+  background:#f4c542;
+  border-radius:20px;
+  font-weight:bold;
+}
+
+.register-btn:hover{
+  background:#ffd95e;
+}
+
+.switch{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.switch span{
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:6px;
+}
+
+.active{
+  background:#3c3c3c;
+}
+
+#username{
+  cursor:pointer;
+  font-size:20px;
+  font-weight:bold;
+}
+
+#logoutMenu{
+  display:none;
+  margin-top:6px;
+  background:#f4c542;
+  color:black;
+  padding:6px 15px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+#commentBox{
+  display:none;
+  background:#2e2e2e;
+  width:400px;
+  margin:30px auto;
+  padding:20px;
+  border-radius:10px;
+}
+
+.comment{
+  background:#2e2e2e;
+  margin:15px auto;
+  width:500px;
+  padding:15px;
+  border-radius:10px;
+  text-align:left;
+}
+
+#toast{
+  position:fixed;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#3c3c3c;
+  padding:15px 25px;
+  border-radius:12px;
+  font-size:18px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div id="accountArea">
+<button id="loginButton" class="login-btn" onclick="toggleLogin()">Вхід</button>
+
+<div id="userPanel" style="display:none;">
+<div id="username" onclick="toggleLogout()"></div>
+<div id="logoutMenu" onclick="logout()">Вийти з акаунта</div>
+</div>
+
+<div class="login-box" id="loginBox">
+
+<div class="switch">
+<span id="loginTab" class="active" onclick="switchMode('login')">Увійти</span>
+<span id="regTab" onclick="switchMode('register')">Зареєструватися</span>
+</div>
+
+<div class="form" id="loginForm">
+<input type="text" id="login_login" placeholder="Логін" required>
+<input type="password" id="login_password" placeholder="Пароль" required>
+<button class="register-btn" onclick="submitForm()">Увійти</button>
+</div>
+
+<div class="form" id="registerForm" style="display:none;">
+<input type="text" id="reg_login" placeholder="Логін" required>
+<input type="email" id="reg_email" placeholder="Email" required>
+<input type="password" id="reg_password" placeholder="Пароль" required>
+<input type="password" id="reg_password2" placeholder="Повторіть пароль" required>
+<button class="register-btn" onclick="submitForm()">Зареєструватися</button>
+</div>
+
+</div>
+</div>
+
+<div class="title">🐵 Monkey-Guitar</div>
+</div>
+
+<hr style="width:50%;margin-top:20px">
+
+<h2 style="font-size:35px;margin-top:60px;">
+Ми онлайн-магазин гітар та музичного обладнання
+</h2>
+
+<p style="font-size:25px">
+Тут ти зможеш знайти електрогітари, підсилювачі та аксесуари
+</p>
+
+<p style="font-size:100px;margin-top:30px;">⇩</p>
+
+<a href="catalog.html" class="btn">Каталог</a>
+
+<br><br>
+
+<button class="login-btn" onclick="openComment()">Залишити коментар</button>
+
+<div id="commentBox">
+<div id="commentUser"></div>
+<textarea id="commentText" rows="5" placeholder="Ваш коментар"></textarea>
+<button class="register-btn" onclick="sendComment()">Надіслати</button>
+</div>
+
+<div id="comments"></div>
+
+<hr style="width:50%;margin-top:80px">
+
+<p>📍 м. Тернопіль вул. Ліпова 12</p>
+<p>📞 +38 (067) 123-45-67</p>
+<p>📧 monkeyguitar.shop@gmail.com</p>
+
+<div id="toast"></div>
+
+<script>
+let mode="login";
+
+function toggleLogin(){
+let box=document.getElementById("loginBox");
+box.style.display=(box.style.display==="block")?"none":"block";
+switchMode("login");
+}
+
+function switchMode(type){
+mode=type;
+
+document.getElementById("loginTab").classList.remove("active");
+document.getElementById("regTab").classList.remove("active");
+
+if(type==="login"){
+document.getElementById("loginTab").classList.add("active");
+document.getElementById("loginForm").style.display="block";
+document.getElementById("registerForm").style.display="none";
+}else{
+document.getElementById("regTab").classList.add("active");
+document.getElementById("loginForm").style.display="none";
+document.getElementById("registerForm").style.display="block";
+}
+}
+
+function submitForm(){
+
+if(mode==="register"){
+
+let login=document.getElementById("reg_login").value.trim();
+let email=document.getElementById("reg_email").value.trim();
+let password=document.getElementById("reg_password").value;
+let password2=document.getElementById("reg_password2").value;
+
+if(!login||!email||!password||!password2){
+showToast("Заповніть усі поля");
+return;
+}
+
+if(password!==password2){
+showToast("Паролі не співпадають");
+return;
+}
+
+localStorage.setItem("user_login",login);
+localStorage.setItem("user_email",email);
+localStorage.setItem("user_password",password);
+
+showToast("Реєстрація успішна");
+
+switchMode("login");
+
+}else{
+
+let login=document.getElementById("login_login").value.trim();
+let password=document.getElementById("login_password").value;
+
+let savedLogin=localStorage.getItem("user_login");
+let savedPassword=localStorage.getItem("user_password");
+
+if(login===savedLogin && password===savedPassword){
+
+localStorage.setItem("logged_user",login);
+
+document.getElementById("loginButton").style.display="none";
+document.getElementById("userPanel").style.display="block";
+document.getElementById("username").innerText=login;
+document.getElementById("loginBox").style.display="none";
+
+}else{
+showToast("Невірний логін або пароль");
+}
+
+}
+}
+
+function toggleLogout(){
+let menu=document.getElementById("logoutMenu");
+menu.style.display=(menu.style.display==="block")?"none":"block";
+}
+
+function logout(){
+localStorage.removeItem("logged_user");
+location.reload();
+}
+
+function showToast(message){
+let toast=document.getElementById("toast");
+toast.textContent=message;
+toast.style.opacity="1";
+setTimeout(()=>{toast.style.opacity="0";},2000);
+}
+
+function openComment(){
+
+let logged=localStorage.getItem("logged_user");
+
+if(!logged){
+showToast("Спочатку увійдіть в акаунт");
+return;
+}
+
+let email=localStorage.getItem("user_email");
+
+document.getElementById("commentUser").innerText="Користувач: "+logged+" | "+email;
+
+let box=document.getElementById("commentBox");
+
+box.style.display=(box.style.display==="block")?"none":"block";
+}
+
+function sendComment(){
+
+let text=document.getElementById("commentText").value.trim();
+
+if(!text){
+showToast("Напишіть коментар");
+return;
+}
+
+let logged=localStorage.getItem("logged_user");
+let email=localStorage.getItem("user_email");
+
+let commentsDiv=document.getElementById("comments");
+
+let div=document.createElement("div");
+div.className="comment";
+div.innerHTML="<b>"+logged+"</b> | "+email+"<br>"+text;
+
+commentsDiv.prepend(div);
+
+document.getElementById("commentText").value="";
+
+showToast("Ваш коментар надіслано");
+
+}
+
+window.onload=function(){
+
+let logged=localStorage.getItem("logged_user");
+
+if(logged){
+document.getElementById("loginButton").style.display="none";
+document.getElementById("userPanel").style.display="block";
+document.getElementById("username").innerText=logged;
+}
+
+}
+</script>
+
+</body>
+</html>

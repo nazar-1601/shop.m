@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fender Stratocaster | 🐵 Monkey-Guitar</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#1e1e1e,#3a3a3a);
+  color:white;
+}
+.header{
+  text-align:center;
+  margin-top:20px;
+  position:relative;
+}
+.title{
+  font-size:70px;
+  color:#f4c542;
+  font-weight:bold;
+}
+#accountArea{
+  position:absolute;
+  right:40px;
+  top:10px;
+}
+#cartButton{
+  position:absolute;
+  left:40px;
+  top:10px;
+  background:#f4c542;
+  color:black;
+  border:none;
+  padding:10px 20px;
+  font-size:18px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+#cartButton:hover{
+  background:#ffd95e;
+  transform:scale(1.1);
+}
+.nav-btns{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-top:30px;
+}
+.nav-btns a{
+  display:inline-block;
+  background:#f4c542;
+  color:black;
+  text-decoration:none;
+  font-size:25px;
+  padding:15px 40px;
+  border-radius:25px;
+  font-weight:bold;
+  transition:0.3s;
+}
+.nav-btns a:hover{
+  background:#ffd95e;
+  transform:scale(1.05);
+}
+.btn{
+  display:block;
+  background:#f4c542;
+  color:black;
+  text-decoration:none;
+  font-size:30px;
+  padding:20px 60px;
+  border-radius:25px;
+  font-weight:bold;
+  margin:20px 0;
+  text-align:center;
+  transition:0.3s;
+}
+.btn.home{
+  padding:20px 90px;
+}
+.btn:hover{
+  background:#ffd95e;
+  transform:scale(1.1);
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  margin-top:50px;
+  gap:50px;
+  flex-wrap:wrap;
+}
+.left{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.right img{
+  max-width:400px;
+  border-radius:20px;
+}
+hr{
+  margin-top:40px;
+  width:50%;
+  border-color:#f4c542;
+}
+#loginBox{
+  display:none;
+  position:absolute;
+  top:60px;
+  right:0;
+  background:#2e2e2e;
+  padding:20px;
+  border-radius:10px;
+  width:250px;
+}
+.form input{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:8px;
+  margin:8px 0;
+  border-radius:6px;
+  border:none;
+  background:#1f1f1f;
+  color:white;
+}
+.register-btn{
+  margin-top:10px;
+  padding:8px 20px;
+  cursor:pointer;
+  width:100%;
+  border:none;
+  background:#f4c542;
+  border-radius:20px;
+  font-weight:bold;
+}
+.register-btn:hover{
+  background:#ffd95e;
+}
+.toggle-video-btn, .add-cart-btn{
+  display:inline-block;
+  background:#f4c542;
+  color:black;
+  padding:12px 25px;
+  border-radius:20px;
+  font-weight:bold;
+  font-size:20px;
+  cursor:pointer;
+  margin-top:15px;
+  text-decoration:none;
+  transition:0.3s;
+}
+.toggle-video-btn:hover, .add-cart-btn:hover{
+  background:#ffd95e;
+  transform:scale(1.05);
+}
+.video-container{
+  display:none;
+  margin-top:20px;
+}
+.switch{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.switch span{
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:6px;
+}
+.active{
+  background:#3c3c3c;
+}
+#username{
+  cursor:pointer;
+  font-size:20px;
+  font-weight:bold;
+}
+#logoutMenu{
+  display:none;
+  margin-top:6px;
+  background:#f4c542;
+  color:black;
+  padding:6px 15px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:14px;
+}
+#toast{
+  position:fixed;
+  top:30px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#3c3c3c;
+  padding:15px 25px;
+  border-radius:12px;
+  font-size:18px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.5s;
+  z-index:1000;
+}
+footer{
+  margin-top:80px;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button id="cartButton" onclick="openCart()">Відкрити кошик</button>
+
+  <div id="accountArea">
+    <button id="loginButton" class="login-btn" onclick="toggleLogin()">Вхід</button>
+
+    <div id="userPanel" style="display:none;">
+      <div id="username" onclick="toggleLogout()"></div>
+      <div id="logoutMenu" onclick="logout()">Вийти з акаунта</div>
+    </div>
+
+    <div id="loginBox">
+      <div class="switch">
+        <span id="loginTab" class="active" onclick="switchMode('login')">Увійти</span>
+        <span id="regTab" onclick="switchMode('register')">Зареєструватися</span>
+      </div>
+
+      <div class="form" id="loginForm">
+        <input type="text" id="login_login" placeholder="Логін">
+        <input type="password" id="login_password" placeholder="Пароль">
+        <button class="register-btn" onclick="submitForm()">Увійти</button>
+      </div>
+
+      <div class="form" id="registerForm" style="display:none;">
+        <input type="text" id="reg_login" placeholder="Логін">
+        <input type="email" id="reg_email" placeholder="Email">
+        <input type="password" id="reg_password" placeholder="Пароль">
+        <input type="password" id="reg_password2" placeholder="Повторіть пароль">
+        <button class="register-btn" onclick="submitForm()">Зареєструватися</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="title">Fender Stratocaster 🐵</div>
+</div>
+
+<div class="nav-btns">
+  <a href="index.html">Головна</a>
+  <a href="ppp.html">Електро гітари</a>
+  <a href="catalog.html">Каталог</a>
+</div>
+
+<hr>
+
+<div class="container">
+  <div class="left">
+   
+
+    <p style="margin-top:30px; font-size:20px;">Ціна: 62 500 грн</p>
+    <p>Тип: Електрогітара</p>
+    <p>Серія: Standard</p>
+    <p>Орієнтація: Правостороння</p>
+    <p>Кількість струн: 6</p>
+    <p>Корпус: Алюмінієвий або ясень</p>
+    <p>Гриф: Клен</p>
+    <p>Звукознімачі: 3 сингли (SSS)</p>
+    <p>Колір: 3 Color Sunburst</p>
+
+    <a class="toggle-video-btn" onclick="toggleVideo()">Дивитися відео</a>
+    <div class="video-container">
+      <iframe width="560" height="315" 
+              src="https://www.youtube.com/embed/jQHa3Ofj9mM" 
+              title="YouTube video player" 
+              frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen></iframe>
+    </div>
+
+    <a class="add-cart-btn" onclick="addToCart()">Додати в кошик</a>
+  </div>
+  <div class="right">
+    <img src="175877.440@2x.jpg" alt="Fender Stratocaster">
+  </div>
+</div>
+
+<footer>
+  <hr>
+  <p>📍 м. Тернопіль вул. Ліпова 12</p>
+  <p>📞 +38 (067) 123-45-67</p>
+  <p>📧 monkeyguitar.shop@gmail.com</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+let mode="login";
+
+function toggleLogin(){
+  let box=document.getElementById("loginBox");
+  box.style.display=(box.style.display==="block")?"none":"block";
+  switchMode("login");
+}
+function switchMode(type){
+  mode=type;
+  document.getElementById("loginTab").classList.remove("active");
+  document.getElementById("regTab").classList.remove("active");
+
+  if(type==="login"){
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("loginForm").style.display="block";
+    document.getElementById("registerForm").style.display="none";
+  } else {
+    document.getElementById("regTab").classList.add("active");
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("registerForm").style.display="block";
+  }
+}
+function submitForm(){
+  if(mode==="register"){
+    let login=document.getElementById("reg_login").value.trim();
+    let email=document.getElementById("reg_email").value.trim();
+    let password=document.getElementById("reg_password").value;
+    let password2=document.getElementById("reg_password2").value;
+
+    if(!login||!email||!password||!password2){
+      showToast("Заповніть усі поля");
+      return;
+    }
+    if(password!==password2){
+      showToast("Паролі не співпадають");
+      return;
+    }
+    localStorage.setItem("user_login",login);
+    localStorage.setItem("user_email",email);
+    localStorage.setItem("user_password",password);
+    showToast("Реєстрація успішна");
+    switchMode("login");
+
+  } else {
+    let login=document.getElementById("login_login").value.trim();
+    let password=document.getElementById("login_password").value;
+    let savedLogin=localStorage.getItem("user_login");
+    let savedPassword=localStorage.getItem("user_password");
+
+    if(login===savedLogin && password===savedPassword){
+      localStorage.setItem("logged_user",login);
+      document.getElementById("loginButton").style.display="none";
+      document.getElementById("userPanel").style.display="block";
+      document.getElementById("username").innerText=login;
+      document.getElementById("loginBox").style.display="none";
+    } else {
+      showToast("Невірний логін або пароль");
+    }
+  }
+}
+function toggleLogout(){
+  let menu=document.getElementById("logoutMenu");
+  menu.style.display=(menu.style.display==="block")?"none":"block";
+}
+function logout(){
+  localStorage.removeItem("logged_user");
+  location.reload();
+}
+function showToast(message){
+  let toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.style.opacity="1";
+  setTimeout(()=>{toast.style.opacity="0";},2000);
+}
+function toggleVideo(){
+  let container=document.querySelector(".video-container");
+  container.style.display=(container.style.display==="block")?"none":"block";
+}
+function addToCart(){
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  let product = {
+    name: "Fender Stratocaster",
+    price: 62500,
+    quantity: 1
+  };
+  let found = cart.find(item => item.name===product.name);
+  if(found){ found.quantity+=1; } else { cart.push(product); }
+  localStorage.setItem("cart", JSON.stringify(cart));
+  showToast("Fender Stratocaster додано до кошика!");
+}
+function openCart(){
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  if(cart.length===0){ showToast("Кошик порожній"); return; }
+  let items = cart.map(item => `${item.name} x${item.quantity}`).join("\n");
+  alert("Ваш кошик:\n" + items);
+}
+window.onload=function(){
+  let logged=localStorage.getItem("logged_user");
+  if(logged){
+    document.getElementById("loginButton").style.display="none";
+    document.getElementById("userPanel").style.display="block";
+    document.getElementById("username").innerText=logged;
+  }
+}
+</script>
+
+</body>
+</html>
